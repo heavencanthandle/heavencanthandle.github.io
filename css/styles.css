@@ -193,25 +193,42 @@ html, body {
     cursor: pointer;
 }
 
+/* One dot per stage; columns are set from the stage count in build-stages.js */
 .build-ticks {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(13, 1fr);
 }
 
 .build-ticks button {
+    position: relative;
+    height: 18px;
     background: none;
     border: 0;
-    padding: 2px 0;
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.74rem;
-    text-align: left;
+    padding: 0;
     cursor: pointer;
 }
 
-.build-ticks button.is-current {
-    color: var(--text);
-    font-weight: 600;
+.build-ticks button::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.55;
+    transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.build-ticks button:hover::before {
+    opacity: 1;
+}
+
+.build-ticks button.is-current::before {
+    background: var(--accent);
+    opacity: 1;
+    transform: scale(1.4);
 }
 
 @media (max-width: 700px), (max-height: 520px) {

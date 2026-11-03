@@ -55,12 +55,8 @@
             <div class="build-controls">
                 <button class="build-play" id="buildPlay" type="button" aria-pressed="false">Pause</button>
                 <div class="build-track">
-                    <input type="range" id="buildSlider" min="0" max="3" step="0.001" value="0" aria-label="Build progress">
-                    <div class="build-ticks">
-                        <button type="button">Foundation</button>
-                        <button type="button">ICF walls</button>
-                        <button type="button">Finished</button>
-                    </div>
+                    <input type="range" id="buildSlider" min="0" max="13" step="0.001" value="0" aria-label="Build progress">
+                    <div class="build-ticks" id="buildTicks"></div>
                 </div>
             </div>
         </div>

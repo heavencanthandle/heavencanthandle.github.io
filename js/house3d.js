@@ -855,7 +855,7 @@ backFacade.rotation.y = Math.PI;
 house.add(backFacade);
 addWindow(backFacade, 0.6, 0.6, 0.7, 4.45);
 addWindow(backFacade, 0.6, 0.6, 1.5, 4.45);
-addWindow(backFacade, 0.58, 0.9, 2.0, 4.4);
+addWindow(backFacade, 0.58, 0.9, 3.0, 4.4);
 
 // ============ LEFT WALL (-X) — garage with king-post timber gable ============
 const garageOpenW = 3.4;
