@@ -1316,6 +1316,7 @@ const swappedObjects = new Set(BUILD_STAGES.flatMap((st) => st.hides));
 // --- Timeline ---
 // buildPos runs 0..STAGE_COUNT: the whole number is the stage, the fraction is progress through it.
 // The first REVEAL_SHARE of each stage plays its steps in, the rest holds the full scene.
+// It plays through once and stops on the finished cabin; the button then offers a replay.
 const STAGE_SECONDS = 6;
 const REVEAL_SHARE = 0.6;
 const STAGE_COUNT = BUILD_STAGES.length;
@@ -1344,7 +1345,8 @@ if (ui.tickRow) {
 }
 
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let buildPos = reduceMotion ? STAGE_COUNT - 0.01 : 0;
+const END_POS = STAGE_COUNT - 0.001;
+let buildPos = reduceMotion ? END_POS : 0;
 let buildPlaying = !reduceMotion;
 let shownStage = -1;
 let lastFrameT = null;
@@ -1375,10 +1377,12 @@ function applyBuildPos() {
     }
 }
 
+const atBuildEnd = () => buildPos >= STAGE_COUNT - 1;
+
 function setBuildPlaying(on) {
     buildPlaying = on;
     if (ui.play) {
-        ui.play.textContent = on ? "Pause" : "Play";
+        ui.play.textContent = on ? "Pause" : atBuildEnd() ? "Replay" : "Play";
         ui.play.setAttribute("aria-pressed", on ? "false" : "true");
     }
 }
@@ -1386,18 +1390,24 @@ function setBuildPlaying(on) {
 if (ui.slider) {
     ui.slider.max = String(STAGE_COUNT);
     ui.slider.addEventListener("input", () => {
+        buildPos = Math.min(END_POS, parseFloat(ui.slider.value));
         setBuildPlaying(false);
-        buildPos = Math.min(STAGE_COUNT - 0.001, parseFloat(ui.slider.value));
         applyBuildPos();
     });
 }
 if (ui.play) {
-    ui.play.addEventListener("click", () => setBuildPlaying(!buildPlaying));
+    ui.play.addEventListener("click", () => {
+        if (!buildPlaying && atBuildEnd()) {
+            buildPos = 0;
+            applyBuildPos();
+        }
+        setBuildPlaying(!buildPlaying);
+    });
 }
 ui.ticks.forEach((tick, i) => {
     tick.addEventListener("click", () => {
+        buildPos = i === STAGE_COUNT - 1 ? END_POS : i + REVEAL_SHARE;   // jump to the stage fully built
         setBuildPlaying(false);
-        buildPos = i + REVEAL_SHARE;   // jump to the stage fully built
         applyBuildPos();
     });
 });
@@ -1406,7 +1416,11 @@ frameHooks.push((t) => {
     const dt = lastFrameT === null ? 0 : Math.min(0.1, t - lastFrameT);
     lastFrameT = t;
     if (buildPlaying) {
-        buildPos = (buildPos + dt / STAGE_SECONDS) % STAGE_COUNT;
+        buildPos += dt / STAGE_SECONDS;
+        if (atBuildEnd()) {
+            buildPos = END_POS;   // stop on the finished cabin
+            setBuildPlaying(false);
+        }
         applyBuildPos();
     }
 });
