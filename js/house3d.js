@@ -1524,10 +1524,21 @@ function setPointerFromEvent(event) {
     pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 }
 
+// Hidden build stages stay in the scene, so skip anything with a hidden ancestor
+function isShown(obj) {
+    for (let o = obj; o; o = o.parent) {
+        if (!o.visible) {
+            return false;
+        }
+    }
+    return true;
+}
+
 function findHit() {
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(pickables, false);
-    return hits.length ? hits[0].object : null;
+    const hit = hits.find((h) => isShown(h.object));
+    return hit ? hit.object : null;
 }
 
 function regionFromObject(obj) {
@@ -1588,9 +1599,13 @@ renderer.domElement.addEventListener("pointerdown", onPointerDown);
 renderer.domElement.addEventListener("pointerup", onPointerUp);
 renderer.domElement.addEventListener("pointercancel", () => { pressStart = null; });
 
+// Per-frame callbacks from scripts loaded after this one (build-stages.js)
+const frameHooks = [];
+
 function animate() {
     requestAnimationFrame(animate);
     const t = performance.now() * 0.001;
+    frameHooks.forEach((fn) => fn(t));
     if (pointerDirty) {
         pointerDirty = false;
         updateHover();

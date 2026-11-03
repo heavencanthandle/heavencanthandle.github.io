@@ -114,6 +114,123 @@ html, body {
     color: var(--text);
 }
 
+/* Build timelapse controls */
+.build-panel {
+    position: absolute;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 100;
+    width: min(440px, calc(100vw - 32px));
+    box-sizing: border-box;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px 14px 10px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.38);
+}
+
+.build-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.build-step {
+    color: var(--accent);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.build-name {
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.build-note {
+    margin: 4px 0 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.35;
+    min-height: 2.2em;
+}
+
+.build-controls {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.build-play {
+    flex: none;
+    width: 64px;
+    color: var(--text);
+    background: rgba(210, 167, 106, 0.18);
+    border: 1px solid rgba(232, 210, 173, 0.3);
+    border-radius: 999px;
+    padding: 7px 0;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.build-play:hover {
+    background: rgba(210, 167, 106, 0.3);
+}
+
+.build-track {
+    flex: 1;
+    min-width: 0;
+}
+
+.build-track input[type="range"] {
+    width: 100%;
+    margin: 6px 0 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.build-ticks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.build-ticks button {
+    background: none;
+    border: 0;
+    padding: 2px 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.74rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.build-ticks button.is-current {
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (max-width: 700px), (max-height: 520px) {
+    .build-panel {
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        width: calc(100vw - 20px);
+        padding: 10px 12px 8px;
+        border-radius: 14px;
+    }
+
+    .build-note {
+        display: none;
+    }
+
+    .build-head {
+        margin-bottom: 6px;
+    }
+}
+
 @media (max-width: 700px), (max-height: 520px) {
     .header {
         left: 10px;
