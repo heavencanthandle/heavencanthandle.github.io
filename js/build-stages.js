@@ -5,15 +5,26 @@
 const COURSE_H = 0.4064;      // one 16" course
 const BLOCK_L = 1.2192;       // one 48" block
 const FOAM_T = 0.0635;        // 2.5" EPS panel on each face
-const CORE_T = 0.152;         // 6" concrete core
-const ICF_T = CORE_T + FOAM_T * 2;
+const CORE_T = 0.2032;        // 8" concrete core
+const ICF_T = CORE_T + FOAM_T * 2;   // 13" overall
 const WEB_SPACING = 0.2032;   // plastic webs every 8"
 const REBAR_D = 0.016;        // #5 bar
-const REBAR_SPACING = 0.61;   // vertical bars 24" o.c.
-const FOOTING_W = 0.51;       // 20" wide, 2" past each wall face and then some
-const FOOTING_H = 0.25;
-const ICF_BASE = 0.2;         // top of footing; course 1 sits here. 7 courses reach lowerTop.
+const REBAR_SPACING = 0.3048; // vertical bars 12" o.c.
+const FOOTING_W = ICF_T + 2 * 0.3048; // footing bag runs 12" past each wall face
+const FOOTING_H = 0.4064;     // 16" fabric footing bag
+const TRENCH_W = 1.2192;      // 4' x 4' trench centred on the wall lines
+const TRENCH_D = 1.2192;
+const ICF_BASE = -TRENCH_D + FOOTING_H;  // footing top, 2 courses below grade (y = 0)
 const BRACE_SPACING = 1.8;    // alignment bracing every ~6 ft on the inside face
+
+// Course heights from the footing up, as multiples of a 16" course. The foundation pour stops
+// after 4 (2 above grade); the half course comes in the 1.5 stacked after backfill.
+// 9.5 courses in all reach the second-floor line at lowerTop.
+const COURSE_PLAN = [1, 1, 1, 1, 1, 0.5, 1, 1, 1, 1];
+
+function courseY(c) {
+    return ICF_BASE + COURSE_PLAN.slice(0, c).reduce((a, b) => a + b, 0) * COURSE_H;
+}
 
 // --- Materials ---
 // EPS block face: off-white foam with web flange marks every 8" and dark seams at the block ends.
@@ -58,7 +69,8 @@ const rebarMat = new THREE.MeshStandardMaterial({ color: 0x5c4434, roughness: 0.
 const buckMat = new THREE.MeshStandardMaterial({ color: 0xa79c6c, roughness: 0.85, metalness: 0.02 }); // pressure-treated
 const braceMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.45, metalness: 0.7 });
 const plankMat = new THREE.MeshStandardMaterial({ color: 0xb8996a, roughness: 0.85, metalness: 0.02 });
-const footingMat = new THREE.MeshStandardMaterial({ color: 0x8e8981, roughness: 0.95 });
+const footingMat = new THREE.MeshStandardMaterial({ color: 0xa9a49b, roughness: 0.9 });
+const trenchMat = new THREE.MeshStandardMaterial({ color: 0x54473a, roughness: 1 });  // fresh-cut soil
 const palletMat = new THREE.MeshStandardMaterial({ color: 0x9c7e55, roughness: 0.9 });
 const baseGravelMat = (() => {
     const tex = gravelMat.map.clone();
@@ -70,11 +82,12 @@ const baseGravelMat = (() => {
 // --- Wall layout ---
 // Each wall runs along one axis on the house centre lines. s = position along the wall.
 // Openings are rough openings [s0, s1, y0, y1] matching the finished house's doors and windows.
+// Below grade the wall is continuous; door and garage gaps start at grade.
 const icfWalls = [
     {   // front (+Z): entry door, two small windows; upper window
         axis: "x", fixed: HALF_D, half: HALF_W, out: 1,
         openings: [
-            [sdX0 - 0.05, sdX1 + 0.05, ICF_BASE, BASE_H + sdOpenH + 0.05, "door"],
+            [sdX0 - 0.05, sdX1 + 0.05, 0, BASE_H + sdOpenH + 0.05, "door"],
             [-2.3 - 0.33, -2.3 + 0.33, 1.95 - 0.33, 1.95 + 0.33, "window"],
             [2.3 - 0.33, 2.3 + 0.33, 1.95 - 0.33, 1.95 + 0.33, "window"],
             [2.85 - 0.43, 2.85 + 0.43, 4.85 - 0.8, 4.85 + 0.8, "window"]
@@ -100,7 +113,7 @@ const icfWalls = [
     {   // garage side (-X): garage door, upper windows (garageFacade local x -> world +z)
         axis: "z", fixed: -HALF_W, half: HALF_D, out: -1,
         openings: [
-            [gZ0, gZ1, ICF_BASE, gTop, "garage"],
+            [gZ0, gZ1, 0, gTop, "garage"],
             [-2.05 - 0.36, -2.05 + 0.36, 5.05 - 0.36, 5.05 + 0.36, "window"],
             [-1.25 - 0.36, -1.25 + 0.36, 5.05 - 0.36, 5.05 + 0.36, "window"],
             [2.15 - 0.28, 2.15 + 0.28, 4.8 - 0.68, 4.8 + 0.68, "window"]
@@ -149,10 +162,11 @@ function insideOpening(wall, s, y0, y1, pad = 0) {
 // One course of individual blocks on every wall. Corners reverse each course (running bond):
 // on even courses the X walls run through the corners, on odd courses the Z walls do,
 // and odd courses start with a half block so seams never line up.
-function buildCourse(c) {
+// keep(wall, s) can leave blocks out to show a course part way through being laid.
+function buildCourse(c, keep = () => true) {
     const fb = new GeoBuilder();
-    const y0 = ICF_BASE + c * COURSE_H;
-    const y1 = y0 + COURSE_H;
+    const y0 = courseY(c);
+    const y1 = courseY(c + 1);
     const panelOff = CORE_T / 2 + FOAM_T / 2;
     const JOINT = 0.004;
     icfWalls.forEach((wall) => {
@@ -170,7 +184,7 @@ function buildCourse(c) {
             for (let i = 0; i < seams.length - 1; i += 1) {
                 const a = Math.max(seams[i], -ext);
                 const b = Math.min(seams[i + 1], ext);
-                if (b - a < 0.02) {
+                if (b - a < 0.02 || !keep(wall, (seams[i] + seams[i + 1]) / 2)) {
                     continue;
                 }
                 cutOpenings([[a, b, y0, y1]], wall).forEach(([p0, p1, q0, q1]) => {
@@ -186,23 +200,20 @@ function buildCourse(c) {
     return g;
 }
 
-// Plastic webs across the open core of the top course, and the bar sitting in their saddles
+// Plastic webs across the open core of the top course, and the vertical bars standing in it.
+// Horizontal rebar is deliberately not drawn.
 function buildTopSteel(courses) {
-    const top = ICF_BASE + courses * COURSE_H;
+    const top = courseY(courses);
     const wb = new GeoBuilder();
     const rb = new GeoBuilder();
     icfWalls.forEach((wall) => {
         const ext = wall.half + ICF_T / 2 - FOAM_T;
         for (let s = -ext + WEB_SPACING / 2; s < ext; s += WEB_SPACING) {
-            if (!insideOpening(wall, s, top - COURSE_H, top)) {
+            if (!insideOpening(wall, s, top - 0.1, top)) {
                 wallBox(wb, wall, s - 0.012, s + 0.012, top - 0.035, top - 0.005, 0, CORE_T);
             }
         }
-        // horizontal bar in the top course saddles, broken at openings
-        cutOpenings([[-wall.half, wall.half, top - 0.07, top - 0.07 + REBAR_D]], wall).forEach(([a, b, q0, q1]) => {
-            wallBox(rb, wall, a, b, q0, q1, 0.03, REBAR_D);
-        });
-        // vertical bars 24" o.c. from the footing to past the top, two each side of openings
+        // vertical bars 12" o.c. from the footing to past the top, two each side of openings
         const verticals = [];
         for (let s = -wall.half + 0.2; s < wall.half - 0.1; s += REBAR_SPACING) {
             if (!insideOpening(wall, s, ICF_BASE, top, 0.08)) {
@@ -254,7 +265,7 @@ function buildBucks(stackTop) {
 function buildBracing(stackTop) {
     const sb = new GeoBuilder();
     const pb = new GeoBuilder();
-    const braceTop = ICF_BASE + 7 * COURSE_H + 0.35;   // tall enough for the full storey
+    const braceTop = lowerTop + 0.35;   // stands on grade, tall enough for the full storey
     const faceOff = -(ICF_T / 2 + 0.03);
     const deckY = Math.min(1.3, stackTop - 0.9);
     const kickTop = 2.3;
@@ -265,10 +276,10 @@ function buildBracing(stackTop) {
         const n = Math.max(2, Math.ceil(span / BRACE_SPACING) + 1);
         for (let i = 0; i < n; i += 1) {
             const s = -span / 2 + (span / (n - 1)) * i;
-            if (insideOpening(wall, s, ICF_BASE, stackTop, 0.15)) {
+            if (insideOpening(wall, s, 0, stackTop, 0.15)) {
                 continue;
             }
-            wallBox(sb, wall, s - 0.05, s + 0.05, ICF_BASE, braceTop, faceOff, 0.05);
+            wallBox(sb, wall, s - 0.05, s + 0.05, 0, braceTop, faceOff, 0.05);
             // kicker from the strongback down to a stake inside the footprint
             const midOff = faceOff - kickRun / 2;
             const midY = (kickTop + 0.15) / 2;
@@ -292,26 +303,106 @@ function buildBracing(stackTop) {
     return g;
 }
 
+// Fabric footing bag: concrete-filled fabric that slumps into a flat bottom, bulging sides
+// and a narrower top. One extrusion per wall, overlapping at the corners like the real bag.
+function footingProfile() {
+    const w = FOOTING_W / 2;
+    const h = FOOTING_H;
+    const shape = new THREE.Shape();
+    shape.moveTo(-w + 0.1, 0);
+    shape.lineTo(w - 0.1, 0);
+    shape.quadraticCurveTo(w + 0.05, h * 0.45, w - 0.08, h);
+    shape.lineTo(-w + 0.08, h);
+    shape.quadraticCurveTo(-w - 0.05, h * 0.45, -w + 0.1, 0);
+    return shape;
+}
+
 function buildFooting() {
-    const b = new GeoBuilder();
-    const y0 = ICF_BASE - FOOTING_H;
-    icfWalls.forEach((wall) => {
-        const ext = wall.axis === "x" ? wall.half + FOOTING_W / 2 : wall.half - FOOTING_W / 2;
-        wallBox(b, wall, -ext, ext, y0, ICF_BASE, 0, FOOTING_W);
-    });
     const g = new THREE.Group();
-    b.mesh(footingMat, g);
-    // compacted gravel base inside the footprint, waiting for the slab
-    slab(baseGravelMat, W - FOOTING_W, 0.1, D - FOOTING_W, 0, 0.07, 0, g);
+    const profile = footingProfile();
+    icfWalls.forEach((wall) => {
+        const ext = wall.half + FOOTING_W / 2;
+        const geo = new THREE.ExtrudeGeometry(profile, { depth: ext * 2, bevelEnabled: false, curveSegments: 6 });
+        const mesh = new THREE.Mesh(geo, footingMat);
+        if (wall.axis === "x") {
+            mesh.rotation.y = Math.PI / 2;   // extrusion runs along world x
+            mesh.position.set(-ext, ICF_BASE - FOOTING_H, wall.fixed);
+        } else {
+            mesh.position.set(wall.fixed, ICF_BASE - FOOTING_H, -ext);
+        }
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        g.add(mesh);
+    });
     return g;
 }
 
-// Short #5 dowels cast into the footing, ready to lap with the wall's vertical bars
+// Compacted gravel base inside the footprint, waiting for the slab
+function buildGravelBase() {
+    const g = new THREE.Group();
+    slab(baseGravelMat, W - ICF_T, 0.1, D - ICF_T, 0, 0.05, 0, g);
+    return g;
+}
+
+// The pad in house3d.js is one solid box, so the trench stage swaps in the same ground
+// built around a 4' x 4' trench. Ground pieces are pickable but don't link anywhere.
+function buildTrenchGround() {
+    const g = new THREE.Group();
+    const b = new GeoBuilder();
+    const floor = new GeoBuilder();
+    const bottom = -12;
+    const ox = HALF_W + TRENCH_W / 2;
+    const oz = HALF_D + TRENCH_W / 2;
+    const ix = HALF_W - TRENCH_W / 2;
+    const iz = HALF_D - TRENCH_W / 2;
+    const padX0 = padEdgeX;
+    const padX1 = padEdgeX + 90;
+    const padZ0 = -70;
+    const block = (bld, x0, x1, z0, z1, top) => bld.box(x1 - x0, top - bottom, z1 - z0, (x0 + x1) / 2, (top + bottom) / 2, (z0 + z1) / 2);
+    block(b, padX0, -ox, padZ0, padEdgeZ, 0);
+    block(b, ox, padX1, padZ0, padEdgeZ, 0);
+    block(b, -ox, ox, padZ0, -oz, 0);
+    block(b, -ox, ox, oz, padEdgeZ, 0);
+    block(b, -ix, ix, -iz, iz, 0);
+    block(floor, -ox, ox, -oz, oz, -TRENCH_D);
+    b.mesh(dirtMat, g, false);
+    floor.mesh(trenchMat, g, false);
+    // darker freshly cut faces lining both sides of the trench
+    const cut = new GeoBuilder();
+    const ym = -TRENCH_D / 2;
+    const e = 0.004;
+    [[ox, oz], [ix, iz]].forEach(([hx, hz], inner) => {
+        const k = inner ? e : -e;   // sit just inside the trench
+        cut.box(hx * 2, TRENCH_D, 0.01, 0, ym, hz + k);
+        cut.box(hx * 2, TRENCH_D, 0.01, 0, ym, -hz - k);
+        cut.box(0.01, TRENCH_D, hz * 2, hx + k, ym, 0);
+        cut.box(0.01, TRENCH_D, hz * 2, -hx - k, ym, 0);
+    });
+    cut.mesh(trenchMat, g, false);
+    // spoil pile from the dig, waiting to go back in as backfill
+    const spoil = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), bankMat);
+    spoil.scale.set(1.5, 0.95, 3.4);
+    spoil.position.set(ox + 2.6, -0.1, -0.6);
+    spoil.castShadow = true;
+    spoil.receiveShadow = true;
+    g.add(spoil);
+    g.traverse((child) => {
+        child.userData.isGround = true;
+    });
+    return g;
+}
+
+// #5 dowels cast into the footing, long enough to stand clear of the first two courses
+// and lap with the wall's vertical bars. None in front of the garage door.
 function buildDowels() {
     const b = new GeoBuilder();
+    const garage = (wall, s) => wall.openings.some(([a, c, , , kind]) => kind === "garage" && s > a - 0.08 && s < c + 0.08);
     icfWalls.forEach((wall) => {
         for (let s = -wall.half + 0.2; s < wall.half - 0.1; s += REBAR_SPACING) {
-            wallBox(b, wall, s - REBAR_D / 2, s + REBAR_D / 2, ICF_BASE - 0.15, ICF_BASE + 0.75, 0, REBAR_D);
+            if (garage(wall, s)) {
+                continue;
+            }
+            wallBox(b, wall, s - REBAR_D / 2, s + REBAR_D / 2, ICF_BASE - 0.15, ICF_BASE + 1.1, 0, REBAR_D);
         }
     });
     const g = new THREE.Group();
@@ -347,43 +438,59 @@ function buildRebarBundle(x, z) {
 
 // --- Stages ---
 // Each stage is a group of steps revealed in order as the timeline moves through it.
-function makeStage(name, note, steps) {
+// `hides` lists scene objects the stage replaces (the solid pad while the trench is open).
+function makeStage(name, note, steps, hides = []) {
     const group = new THREE.Group();
     steps.forEach((s) => group.add(s));
     scene.add(group);
-    return { name, note, group, steps };
+    return { name, note, group, steps, hides };
 }
 
-const WALL_COURSES = 5;   // middle stage: 5 of 7 ground-floor courses stacked
-const wallTop = ICF_BASE + WALL_COURSES * COURSE_H;
+// Partial third course: laid from the front-left corner along the front and garage walls
+const frontLeftRun = (wall, s) => (wall.axis === "x" && wall.out > 0 && s < 0) || (wall.axis === "z" && wall.out < 0 && s > 0);
+
+const WALL_COURSES = 7;   // middle stage: foundation poured and backfilled, 6.5 of 9.5 courses up
+const wallTop = courseY(WALL_COURSES);
 
 const BUILD_STAGES = [
     makeStage(
-        "Footings and rebar dowels",
-        "Footings are poured with #5 dowels every 24 in. Block pallets and rebar are staged on the pad.",
+        "Trench, footing and first courses",
+        "A 16 in footing bag sits in the 4 ft trench, with two courses up to ground level and the third under way.",
         [
+            buildTrenchGround(),
             buildFooting(),
             buildDowels(),
+            buildCourse(0),
+            buildCourse(1),
+            buildCourse(2, frontLeftRun),
             buildRebarBundle(1.5, HALF_D + 2.6),
             buildPallet(3.6, HALF_D + 3.2, 5),
-            buildPallet(5.1, HALF_D + 3.2, 5),
-            buildPallet(3.6, HALF_D + 4.4, 4)
-        ]
+            buildPallet(5.1, HALF_D + 3.2, 3)
+        ],
+        [pad, apron]
     ),
     makeStage(
         "ICF walls going up",
-        "Five 16 in courses stacked in running bond, with bucks, bracing and rebar set for the first 4 ft pour.",
+        "The foundation is poured and backfilled. 2.5 more courses are up in running bond, with bucks, bracing and rebar.",
         [
-            buildFooting(),
-            ...Array.from({ length: 3 }, (_, c) => buildCourse(c)),
+            (() => {
+                // foundation courses, mostly below grade now
+                const g = new THREE.Group();
+                [0, 1, 2, 3].forEach((c) => g.add(buildCourse(c)));
+                g.add(buildGravelBase());
+                return g;
+            })(),
+            buildCourse(4),
+            buildCourse(5),
             buildBucks(wallTop),
             buildBracing(wallTop),
-            ...Array.from({ length: WALL_COURSES - 3 }, (_, c) => buildCourse(c + 3)),
+            buildCourse(6),
             buildTopSteel(WALL_COURSES),
             buildPallet(4.4, HALF_D + 3.4, 3)
-        ]
+        ],
+        [apron]
     ),
-    { name: "Finished cabin", note: "Click the garage, truss, deck, doors, solar panels or tree to see what we offer.", group: house, steps: [] }
+    { name: "Finished cabin", note: "Click the garage, truss, deck, doors, solar panels or tree to see what we offer.", group: house, steps: [], hides: [] }
 ];
 
 // Construction meshes link to New Construction and can be picked by the raycaster
@@ -393,11 +500,14 @@ BUILD_STAGES.forEach((st) => {
     }
     st.group.traverse((child) => {
         if (child.isMesh) {
-            child.userData.fallbackLink = "New-Construction.html";
+            if (!child.userData.isGround) {
+                child.userData.fallbackLink = "New-Construction.html";
+            }
             pickables.push(child);
         }
     });
 });
+const swappedObjects = new Set(BUILD_STAGES.flatMap((st) => st.hides));
 
 // --- Timeline ---
 // buildPos runs 0..3: the whole number is the stage, the fraction is progress through it.
@@ -432,7 +542,9 @@ function applyBuildPos() {
     st.steps.forEach((step, k) => {
         step.visible = k < shown;
     });
-    apron.visible = st.group === house;
+    swappedObjects.forEach((obj) => {
+        obj.visible = !st.hides.includes(obj);
+    });
     if (ui.slider) {
         ui.slider.value = buildPos.toFixed(3);
     }
