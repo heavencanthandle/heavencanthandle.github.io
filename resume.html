@@ -8,7 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Resume styles live inline so this page stays independent of the shared banner/nav files. -->
+    <link rel="stylesheet" href="css/banner.css">
+    <!-- Resume styles live inline; the shared banner comes from css/banner.css. -->
     <style>
         :root {
             --bg: #10151e;
@@ -43,25 +44,18 @@
 
         a { color: var(--accent); }
 
-        /* Minimal standalone top strip (replace with shared banner later) */
-        .resume-top {
-            border-bottom: 1px solid var(--line);
-            background: rgba(11, 14, 19, 0.7);
-        }
-        .resume-top .inner {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 14px 16px;
+        /* Print button sits just above the resume sheet */
+        .resume-actions {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            justify-content: flex-end;
+            margin-bottom: 14px;
+        }
+        .resume-actions .print-btn {
             font-size: 0.78rem;
+            font-weight: 600;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--muted);
         }
-        .resume-top a { text-decoration: none; font-weight: 600; }
         .print-btn {
             font: inherit;
             letter-spacing: inherit;
@@ -323,7 +317,7 @@
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
-            .resume-top, .foot-note { display: none; }
+            .site-header, .resume-actions, .foot-note { display: none; }
             main { padding: 0; max-width: none; }
             .sheet { border: 0; border-radius: 0; box-shadow: none; background: #fff; overflow: visible; }
 
@@ -371,15 +365,48 @@
         }
     </style>
 </head>
-<body>
-    <div class="resume-top">
-        <div class="inner">
-            <a href="index.html">&larr; Windy Forest Builds</a>
-            <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+<body class="page-flow">
+    <header class="site-header">
+        <div class="utility-bar">
+            <div class="banner-inner">
+                <span>New York City<span class="sep">|</span>Jackson, Wyoming</span>
+                <span>We create spaces with craft and character</span>
+            </div>
         </div>
-    </div>
+        <div class="main-bar">
+            <div class="banner-inner">
+                <a class="brand" href="index.html" aria-label="Windy Forest Builds, home">
+                    <span class="brand-mark" aria-hidden="true">WF</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Windy Forest Builds</span>
+                        <span class="brand-tag">Design &middot; Build &middot; Off-Grid</span>
+                    </span>
+                </a>
+                <button class="nav-burger" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+                <nav class="primary-nav" id="siteNav" aria-label="Main">
+                    <a href="index.html">Home</a>
+                    <div class="nav-drop">
+                        <button type="button" aria-expanded="false" aria-controls="servicesMenu">Services</button>
+                        <div class="drop-menu" id="servicesMenu">
+                        <a href="New-Construction.html">Design/Build</a>
+                        <a href="timber-framing.html">Timber &amp; Craft</a>
+                        <a href="art-direction.html">Art Direction &amp; Installations</a>
+                        <a href="off-grid-consulting.html">Built-in Systems</a>
+                        </div>
+                    </div>
+                    <a href="cabin.html">Projects</a>
+                    <a href="off-grid-consulting.html">Off-Grid</a>
+                    <a href="resume.html" aria-current="page">Resume</a>
+                </nav>
+                <a class="nav-cta" href="index.html">Step Inside</a>
+            </div>
+        </div>
+    </header>
 
     <main>
+        <div class="resume-actions">
+            <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
         <article class="sheet">
             <header class="hero">
                 <h1 class="name">Weston Forster</h1>
@@ -529,5 +556,41 @@
         </article>
         <p class="foot-note">Windy Forest Builds &middot; Craft and character</p>
     </main>
+    <script>
+        (function () {
+            var header = document.querySelector(".site-header");
+            if (!header) { return; }
+            var burger = header.querySelector(".nav-burger");
+            var drop = header.querySelector(".nav-drop");
+            var dropBtn = drop.querySelector("button");
+            burger.addEventListener("click", function () {
+                var open = header.classList.toggle("is-open");
+                burger.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            dropBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                var open = drop.classList.toggle("is-open");
+                dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            document.addEventListener("click", function (e) {
+                if (!drop.contains(e.target)) {
+                    drop.classList.remove("is-open");
+                    dropBtn.setAttribute("aria-expanded", "false");
+                }
+                if (!header.contains(e.target)) {
+                    header.classList.remove("is-open");
+                    burger.setAttribute("aria-expanded", "false");
+                }
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    drop.classList.remove("is-open");
+                    header.classList.remove("is-open");
+                    dropBtn.setAttribute("aria-expanded", "false");
+                    burger.setAttribute("aria-expanded", "false");
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

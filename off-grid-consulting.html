@@ -36,11 +36,12 @@
                         <a href="New-Construction.html">Design/Build</a>
                         <a href="timber-framing.html">Timber &amp; Craft</a>
                         <a href="art-direction.html">Art Direction &amp; Installations</a>
-                        <a href="off-grid-consulting.html" aria-current="page">Built-in Systems</a>
+                        <a href="off-grid-consulting.html">Built-in Systems</a>
                         </div>
                     </div>
                     <a href="cabin.html">Projects</a>
-                    <a href="off-grid-consulting.html">Off-Grid</a>
+                    <a href="off-grid-consulting.html" aria-current="page">Off-Grid</a>
+                    <a href="resume.html">Resume</a>
                 </nav>
                 <a class="nav-cta" href="index.html">Step Inside</a>
             </div>
@@ -138,6 +139,10 @@
                 if (!drop.contains(e.target)) {
                     drop.classList.remove("is-open");
                     dropBtn.setAttribute("aria-expanded", "false");
+                }
+                if (!header.contains(e.target)) {
+                    header.classList.remove("is-open");
+                    burger.setAttribute("aria-expanded", "false");
                 }
             });
             document.addEventListener("keydown", function (e) {
