@@ -1,0 +1,112 @@
+%-------------------------------------------------------------
+% Weston Forster - Resume (Engineering Project Manager / MTA)
+% Classic one-page layout. Compiles on Overleaf with pdfLaTeX.
+%-------------------------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedright
+\hyphenpenalty=10000
+
+% Section headings: small caps with a rule underneath
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-9pt}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+% Tight bullet lists
+\setlist[itemize]{leftmargin=1.2em, topsep=1pt, itemsep=0pt, parsep=0pt, label=\textbullet}
+
+% \job{Title}{Dates}{Organization}{Location}
+\newcommand{\job}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{\small #4} \\
+  \end{tabularx}\vspace{1pt}}
+
+% \brief{Title}{Organization}{Dates}
+\newcommand{\brief}[3]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1}, \textit{#2} & #3 \\
+  \end{tabularx}}
+
+\begin{document}
+
+%----------------------------- HEADER
+\begin{center}
+  {\LARGE\scshape Weston Forster}\\[3pt]
+  Engineering Project Manager \textbullet{} General Contractor\\[2pt]
+  \small New York, NY \;|\; (555) 555-5555 \;|\;
+  \href{mailto:name@example.com}{name@example.com} \;|\;
+  \href{https://heavencanthandle.github.io}{heavencanthandle.github.io}
+\end{center}
+
+%----------------------------- PROFILE
+\section{Profile}
+Materials science engineer (Cornell, 2017) and general contractor who plans and delivers
+construction projects from design through closeout. Runs crews, schedules, budgets and code
+compliance, including a \$300K, 2,000~sq~ft off-grid ICF cabin delivered from design to completion
+in two years. Four years of senior technical support engineering on fruit-harvesting robots,
+managing people, vendors and documentation. Primavera P6 and AutoCAD user; OSHA~30 certified.
+
+%----------------------------- EXPERIENCE
+\section{Experience}
+
+\job{General Contractor / Project Manager}{Jan 2025 -- Present}{Windy Forest Builds (Owner)}{New York, NY \& Jackson, WY}
+\begin{itemize}
+  \item Founded and run a design/build firm delivering residential renovations with a four-person crew.
+  \item Own scope, schedule, budget, procurement and subcontractor coordination on every job.
+  \item Keep work compliant with building codes and inspections; run site safety under OSHA standards.
+  \item \textbf{Off-Grid ICF Cabin, Wind River Range, WY} (\$300K, 2,000 sq ft, 2 years):
+    \begin{itemize}
+      \item Managed the full lifecycle from concept design and drawings through construction and closeout.
+      \item Built a phased schedule covering foundation, ICF walls, framing, envelope and off-grid systems.
+      \item Secured permits and passed all required inspections.
+      \item Controlled budget and procurement; managed plumbing and concrete subcontractors alongside an in-house electrician.
+    \end{itemize}
+\end{itemize}
+\vspace{4pt}
+
+\job{Senior Technical Support Engineer}{May 2021 -- Jan 2025}{Advanced Farm}{}
+\begin{itemize}
+  \item Supported autonomous fruit-harvesting robots, diagnosing hardware, software and mechanical failures in the field and remotely.
+  \item Managed support staff and coordinated vendors to keep parts, repairs and service on schedule.
+  \item Wrote and maintained technical documentation, procedures and troubleshooting guides.
+  \item Linked field teams with engineering to prioritize fixes; built Python and data tools to track issues.
+\end{itemize}
+\vspace{4pt}
+
+\job{Weatherization Specialist}{Jul 2018 -- Jun 2019}{Utah Community Action}{}
+\begin{itemize}
+  \item Audited and upgraded homes for energy efficiency under a publicly funded program.
+  \item Installed insulation, air sealing and envelope repairs to program and safety standards, including lead-safe practices.
+\end{itemize}
+\vspace{4pt}
+
+\brief{Climbing Arborist}{The Singing Arborist}{Jun 2019 -- Apr 2021}\\
+\brief{Outdoor Educator}{Cornell Outdoor Education}{Aug 2014 -- Jun 2018}
+
+%----------------------------- EDUCATION
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \textbf{Cornell University}, B.S. Materials Science \& Engineering & 2017 \\
+\end{tabularx}
+
+%----------------------------- CERTIFICATIONS & SKILLS
+\section{Certifications \& Skills}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}X@{}}
+  \textbf{Certifications:} & OSHA 30 Construction, OSHA 10, EPA Lead-Safe Certification \\
+  \textbf{Project Skills:} & Project Management, CPM Scheduling, Budgeting, Code Compliance, Site Safety,
+                             Subcontractor Coordination, Design/Build, ICF Construction, Root-Cause Troubleshooting \\
+  \textbf{Software:}       & Primavera P6, AutoCAD, Excel, Microsoft Office, Python, Wolfram, Blender, AI Tools \\
+\end{tabularx}
+
+\end{document}

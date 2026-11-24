@@ -1,0 +1,386 @@
+/* Top site banner shared by the 3D pages (index.html, cabin.html) */
+
+body {
+    font-family: "Barlow", "Segoe UI", Arial, sans-serif;
+}
+
+.site-header {
+    --line: rgba(239, 222, 191, 0.28);
+    --text: #e7dfd2;
+    --muted: #bcaf9e;
+    --accent: #d2a76a;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    padding-top: env(safe-area-inset-top);
+    background: linear-gradient(180deg, rgba(11, 14, 19, 0.82), rgba(11, 14, 19, 0.62));
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Ordinary scrolling pages: the banner stays pinned at the top */
+.page-flow .site-header {
+    position: sticky;
+}
+
+/* Undo the service pages' generic button and box-sizing rules inside the banner */
+.site-header button {
+    margin-top: 0;
+    margin-bottom: 0;
+    border-radius: 0;
+    font-weight: 600;
+}
+
+.site-header .nav-burger {
+    border-radius: 3px;
+}
+
+.drop-menu a[aria-current="page"] {
+    color: var(--accent);
+    border-left-color: var(--accent);
+}
+
+.utility-bar {
+    border-bottom: 1px solid rgba(239, 222, 191, 0.12);
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.banner-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+}
+
+.utility-bar .banner-inner {
+    height: 30px;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.utility-bar .sep {
+    color: var(--accent);
+    margin: 0 10px;
+}
+
+.main-bar .banner-inner {
+    height: 70px;
+    gap: 28px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+    flex: none;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    font-family: "Barlow Condensed", "Barlow", sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: rgba(210, 167, 106, 0.08);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: "Barlow Condensed", "Barlow", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.brand-tag {
+    margin-top: 4px;
+    font-size: 0.64rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.primary-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.primary-nav > a,
+.nav-drop > button {
+    display: flex;
+    align-items: center;
+    height: 70px;
+    padding: 0 14px;
+    color: var(--text);
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+}
+
+.primary-nav > a:hover,
+.nav-drop > button:hover,
+.nav-drop.is-open > button,
+.primary-nav > a[aria-current="page"] {
+    color: #fff;
+    border-bottom-color: var(--accent);
+}
+
+.nav-drop {
+    position: relative;
+}
+
+.nav-drop > button::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-left: 9px;
+    margin-top: -4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.drop-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    padding: 8px 0;
+    background: rgba(11, 14, 19, 0.94);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    display: none;
+}
+
+.nav-drop.is-open .drop-menu {
+    display: block;
+}
+
+@media (hover: hover) and (min-width: 861px) {
+    .nav-drop:hover .drop-menu,
+    .nav-drop:focus-within .drop-menu {
+        display: block;
+    }
+}
+
+.drop-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    border-left: 3px solid transparent;
+}
+
+.drop-menu a:hover,
+.drop-menu a:focus-visible {
+    background: rgba(210, 167, 106, 0.12);
+    border-left-color: var(--accent);
+    color: #fff;
+}
+
+.nav-cta {
+    flex: none;
+    padding: 12px 20px;
+    color: #17120b;
+    background: var(--accent);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: background-color 150ms ease;
+}
+
+.nav-cta:hover {
+    background: #e3bd85;
+}
+
+.nav-burger {
+    display: none;
+}
+
+/* Short how-to card under the banner */
+.scene-tip {
+    position: absolute;
+    left: 28px;
+    top: calc(124px + env(safe-area-inset-top));
+    z-index: 100;
+    max-width: 320px;
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--glass);
+    border-left: 3px solid var(--accent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.scene-tip strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+    .primary-nav > a,
+    .nav-drop > button {
+        padding: 0 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+}
+
+@media (max-width: 860px), (max-height: 520px) {
+    .utility-bar,
+    .scene-tip {
+        display: none;
+    }
+
+    .banner-inner {
+        padding: 0 14px;
+    }
+
+    .main-bar .banner-inner {
+        height: 58px;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+    }
+
+    .brand-tag {
+        font-size: 0.56rem;
+    }
+
+    .nav-burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 40px;
+        margin-left: auto;
+        padding: 0 11px;
+        box-sizing: border-box;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    .nav-burger span {
+        display: block;
+        height: 2px;
+        background: var(--text);
+        transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .site-header.is-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .site-header.is-open .nav-burger span:nth-child(2) { opacity: 0; }
+    .site-header.is-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .primary-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 4px 0 10px;
+        background: #0b0e13;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .site-header.is-open .primary-nav {
+        display: flex;
+    }
+
+    .primary-nav > a,
+    .nav-drop > button {
+        width: 100%;
+        height: 50px;
+        padding: 0 18px;
+        border-bottom: 1px solid rgba(239, 222, 191, 0.1);
+    }
+
+    .primary-nav > a:hover,
+    .primary-nav > a[aria-current="page"],
+    .nav-drop > button:hover,
+    .nav-drop.is-open > button {
+        border-bottom-color: rgba(239, 222, 191, 0.1);
+        color: var(--accent);
+    }
+
+    .nav-drop > button {
+        justify-content: space-between;
+    }
+
+    .drop-menu {
+        position: static;
+        min-width: 0;
+        padding: 4px 0;
+        border: 0;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    .drop-menu a {
+        padding: 12px 30px;
+    }
+}

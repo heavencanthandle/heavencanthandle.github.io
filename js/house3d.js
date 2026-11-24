@@ -985,13 +985,46 @@ addSlidingDoor(slidingDoorGroup, 0, 0);
 const slabMat = new THREE.MeshStandardMaterial({ color: 0x9a948b, roughness: 0.95 });
 const plyMat = new THREE.MeshStandardMaterial({ color: 0xc9ad7f, roughness: 0.9 });
 slab(slabMat, W - 0.1, 0.1, D - 0.1, 0, BASE_H + 0.05, 0);
-slab(plyMat, W - 0.05, 0.2, D - 0.05, 0, lowerTop - 0.1, 0);
+// Interior stair along the deck wall: climbs from the front of the garage toward the hill
+// and lands on the upper floor just before the sliding door. Matches interior3d.js.
+const innerStairX0 = HALF_W - WALL_T / 2 - 0.98;   // open side of the stairwell
+const innerStairX1 = HALF_W - WALL_T / 2;
+const innerStairZ0 = -0.55;                         // top of the stair
+const innerStairZ1 = HALF_D - WALL_T / 2;           // foot of the stair
+const floorX0 = -HALF_W + 0.025;
+const floorX1 = HALF_W - 0.025;
+const floorZ0 = -HALF_D + 0.025;
+const floorZ1 = HALF_D - 0.025;
+slab(plyMat, innerStairX0 - floorX0, 0.2, floorZ1 - floorZ0, (floorX0 + innerStairX0) / 2, lowerTop - 0.1, 0);
+slab(plyMat, floorX1 - innerStairX0, 0.2, innerStairZ0 - floorZ0, (innerStairX0 + floorX1) / 2, lowerTop - 0.1, (floorZ0 + innerStairZ0) / 2);
+{
+    const st = new GeoBuilder();
+    const bottom = BASE_H + 0.1;
+    const risers = 15;
+    const rise = (lowerTop - bottom) / risers;
+    const run = (innerStairZ1 - innerStairZ0 - 0.15) / (risers - 1);
+    const w = innerStairX1 - innerStairX0 - 0.06;
+    const cx = (innerStairX0 + innerStairX1) / 2 + 0.03;
+    for (let k = 1; k < risers; k += 1) {
+        st.box(w, 0.045, run + 0.03, cx, lowerTop - k * rise - 0.0225, innerStairZ0 + (k - 0.5) * run);
+    }
+    const ang = Math.atan2(rise, run);
+    const len = Math.hypot(run * (risers - 1), lowerTop - bottom);
+    st.box(0.07, 0.3, len, innerStairX0 + 0.05, (lowerTop + bottom) / 2 - 0.25, innerStairZ0 + (run * (risers - 1)) / 2, ang, 0, 0);
+    // Guard around the opening upstairs
+    st.box(0.1, 1.0, 0.1, innerStairX0 - 0.03, lowerTop + 0.5, innerStairZ0 + 0.06);
+    st.box(0.1, 1.0, 0.1, innerStairX0 - 0.03, lowerTop + 0.5, innerStairZ1 - 0.06);
+    st.box(0.12, 0.06, innerStairZ1 - innerStairZ0, innerStairX0 - 0.03, lowerTop + 1.02, (innerStairZ0 + innerStairZ1) / 2);
+    st.mesh(new THREE.MeshStandardMaterial({ color: 0xa07c52, roughness: 0.8 }), house);
+}
+// Rough stand-ins for the upstairs furniture seen through the windows
 const furniture = new GeoBuilder();
-furniture.box(0.1, topBack - lowerTop - 0.05, D * 0.55, 0.6, (lowerTop + topBack) / 2, -0.4);
-furniture.box(1.6, 0.85, 0.6, 2.1, lowerTop + 0.42, -1.9);
-furniture.box(1.7, 0.5, 0.8, -1.4, lowerTop + 0.25, -1.6);
-furniture.box(1.7, 0.55, 0.2, -1.4, lowerTop + 0.75, -1.9);
-furniture.mesh(new THREE.MeshStandardMaterial({ color: 0x8a8f96, roughness: 0.85 }), house, false);
+furniture.box(3.7, 0.9, 0.6, 0.1, lowerTop + 0.45, -HALF_D + 0.38);    // kitchen run
+furniture.box(2.3, 0.9, 0.8, 0.15, lowerTop + 0.45, -0.85);             // island
+furniture.box(2.1, 0.7, 0.9, 0, lowerTop + 0.35, 0.62);                 // couch
+furniture.box(1.75, 0.42, 0.82, 0, lowerTop + 0.21, HALF_D - 0.5);      // stove pedestal
+furniture.box(1.0, 2.5, 2.1, -HALF_W + 0.6, lowerTop + 1.25, 0.35);     // bunks
+furniture.mesh(new THREE.MeshStandardMaterial({ color: 0x6f5a45, roughness: 0.85 }), house, false);
 
 // ============ SHED ROOF (high at +Z, low at -Z) ============
 const ovFront = 1.2;

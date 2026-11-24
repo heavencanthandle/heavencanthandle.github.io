@@ -3,13 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Careful Carpenter - New Construction</title>
+    <title>New Construction | Windy Forest Builds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/service-page.css">
+    <link rel="stylesheet" href="css/banner.css">
 </head>
-<body>
+<body class="page-flow">
+    <header class="site-header">
+        <div class="utility-bar">
+            <div class="banner-inner">
+                <span>New York City<span class="sep">|</span>Jackson, Wyoming</span>
+                <span>We create spaces with craft and character</span>
+            </div>
+        </div>
+        <div class="main-bar">
+            <div class="banner-inner">
+                <a class="brand" href="index.html" aria-label="Windy Forest Builds, home">
+                    <span class="brand-mark" aria-hidden="true">WF</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Windy Forest Builds</span>
+                        <span class="brand-tag">Design &middot; Build &middot; Off-Grid</span>
+                    </span>
+                </a>
+                <button class="nav-burger" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><span></span><span></span><span></span></button>
+                <nav class="primary-nav" id="siteNav" aria-label="Main">
+                    <a href="index.html">Home</a>
+                    <div class="nav-drop">
+                        <button type="button" aria-expanded="false" aria-controls="servicesMenu">Services</button>
+                        <div class="drop-menu" id="servicesMenu">
+                        <a href="New-Construction.html" aria-current="page">Design/Build</a>
+                        <a href="timber-framing.html">Timber &amp; Craft</a>
+                        <a href="art-direction.html">Art Direction &amp; Installations</a>
+                        <a href="off-grid-consulting.html">Built-in Systems</a>
+                        </div>
+                    </div>
+                    <a href="cabin.html">Projects</a>
+                    <a href="off-grid-consulting.html">Off-Grid</a>
+                </nav>
+                <a class="nav-cta" href="index.html">Step Inside</a>
+            </div>
+        </div>
+    </header>
     <div class="container">
         <div class="header">
-            <p class="eyebrow">Careful Carpenter</p>
+            <p class="eyebrow">Windy Forest Builds</p>
             <h1>New Construction</h1>
             <p class="lead">Ground-up homes delivered with sharp planning, premium materials, and a transparent build process.</p>
         </div>
@@ -88,6 +127,38 @@
             alert('Thanks for reaching out. We will contact you to schedule your construction bid.');
             this.reset();
         });
+    </script>
+    <script>
+        (function () {
+            var header = document.querySelector(".site-header");
+            if (!header) { return; }
+            var burger = header.querySelector(".nav-burger");
+            var drop = header.querySelector(".nav-drop");
+            var dropBtn = drop.querySelector("button");
+            burger.addEventListener("click", function () {
+                var open = header.classList.toggle("is-open");
+                burger.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            dropBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                var open = drop.classList.toggle("is-open");
+                dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            document.addEventListener("click", function (e) {
+                if (!drop.contains(e.target)) {
+                    drop.classList.remove("is-open");
+                    dropBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    drop.classList.remove("is-open");
+                    header.classList.remove("is-open");
+                    dropBtn.setAttribute("aria-expanded", "false");
+                    burger.setAttribute("aria-expanded", "false");
+                }
+            });
+        })();
     </script>
 </body>
 </html>

@@ -835,7 +835,17 @@ function buildSheathingRow(r) {
     while (x < innerHalfW) {
         const a = Math.max(x, -innerHalfW);
         const e = Math.min(x + 2.4384, innerHalfW);
-        if (e - a > 0.05) {
+        // Leave the stair opening along the deck wall open
+        const holeA = Math.max(a, innerStairX0);
+        if (e - a > 0.05 && holeA < e && z1 > innerStairZ0) {
+            if (holeA - a > 0.05) {
+                b.box(holeA - a - 0.004, PLY_T, z1 - z0 - 0.004, (a + holeA) / 2, lowerTop - PLY_T / 2, (z0 + z1) / 2);
+            }
+            const zc = Math.min(z1, innerStairZ0);
+            if (zc - z0 > 0.05) {
+                b.box(e - holeA - 0.004, PLY_T, zc - z0 - 0.004, (holeA + e) / 2, lowerTop - PLY_T / 2, (z0 + zc) / 2);
+            }
+        } else if (e - a > 0.05) {
             b.box(e - a - 0.004, PLY_T, z1 - z0 - 0.004, (a + e) / 2, lowerTop - PLY_T / 2, (z0 + z1) / 2);
         }
         x += 2.4384;
@@ -1317,8 +1327,8 @@ const swappedObjects = new Set(BUILD_STAGES.flatMap((st) => st.hides));
 // buildPos runs 0..STAGE_COUNT: the whole number is the stage, the fraction is progress through it.
 // The first REVEAL_SHARE of each stage plays its steps in, the rest holds the full scene.
 // It plays through once and stops on the finished cabin; the button then offers a replay.
-const STAGE_SECONDS = 6;
-const REVEAL_SHARE = 0.6;
+const STAGE_SECONDS = 3.5;
+const REVEAL_SHARE = 0.7;
 const STAGE_COUNT = BUILD_STAGES.length;
 
 const ui = {
