@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Resume | Windy Forest Builds</title>
-    <meta name="description" content="Weston Forster: engineering project manager and general contractor. Materials science engineer, Cornell 2017.">
+    <meta name="description" content="Weston Forster, PMP: construction project manager and licensed general contractor. Materials science engineer, Cornell 2017.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -52,33 +52,21 @@
             gap: 18px;
             margin-bottom: 14px;
         }
-        .resume-actions .print-btn {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
         .print-btn {
             font: inherit;
-            letter-spacing: inherit;
-            text-transform: inherit;
-            color: var(--accent);
-            background: var(--accent-soft);
-            border: 1px solid var(--accent);
-            border-radius: 4px;
-            padding: 6px 12px;
-            cursor: pointer;
-        }
-        .print-btn:hover { background: rgba(210, 167, 106, 0.2); }
-        .dl-link {
             font-size: 0.74rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--muted);
-            text-decoration: none;
+            background: none;
+            border: none;
             border-bottom: 1px solid transparent;
+            border-radius: 0;
+            padding: 0 0 1px;
+            cursor: pointer;
         }
-        .dl-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+        .print-btn:hover,
+        .print-btn:focus-visible { color: var(--accent); border-bottom-color: var(--accent); outline: none; }
 
         main {
             max-width: 980px;
@@ -300,6 +288,81 @@
             text-transform: uppercase;
         }
 
+
+        /* Version / format pickers */
+        .pick {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+        }
+        .pick select {
+            font: inherit; font-size: 0.85rem; letter-spacing: 0; text-transform: none;
+            color: var(--text); background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--line-strong); border-radius: 3px; padding: 4px 8px; cursor: pointer;
+        }
+        .pick select:focus-visible { outline: 1px solid var(--accent); }
+        .resume-actions { flex-wrap: wrap; }
+        .sheet[hidden] { display: none; }
+
+        /* Career path strip (path version) */
+        .path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+        .path li { position: relative; padding: 7px 10px 7px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); font-size: 0.8rem; line-height: 1.3; color: var(--muted); background: rgba(210, 167, 106, 0.05); }
+        .path li span { display: block; font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+        .path li:last-child { border-style: dashed; border-top-style: solid; }
+        body.fmt-classic .path { display: block; margin-top: 6px; }
+        body.fmt-classic .path li { display: inline; border: 0; padding: 0; background: none; font-size: 0.92rem; color: var(--text); }
+        body.fmt-classic .path li span { display: inline; font-family: inherit; font-size: inherit; letter-spacing: 0; text-transform: none; font-weight: 700; }
+        body.fmt-classic .path li span::after { content: ": "; }
+        body.fmt-classic .path li + li::before { content: "  \2192  "; color: var(--muted); }
+
+        /* Classic format: plain one-column, paper look, ATS friendly */
+        body.fmt-classic .sheet {
+            --text: #1a1a1a; --muted: #555; --accent: #1a1a1a; --line: #bdbdbd; --line-strong: #888; --accent-soft: transparent;
+            background: #fff; color: var(--text); border-radius: 2px;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        body.fmt-classic .hero { background: none; text-align: center; padding: 34px 44px 18px; border-bottom: 0; }
+        body.fmt-classic .hero::after { display: none; }
+        body.fmt-classic .name { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+        body.fmt-classic .role { color: var(--text); letter-spacing: 0.04em; text-transform: none; font-family: inherit; }
+        body.fmt-classic .contact { justify-content: center; }
+        body.fmt-classic .contact .lbl { display: none; }
+        body.fmt-classic .contact li + li::before { content: "|"; margin-right: 12px; color: var(--muted); }
+        body.fmt-classic .contact a { border: 0; }
+        body.fmt-classic .body { display: block; }
+        body.fmt-classic .col-main { padding: 0 44px; }
+        body.fmt-classic .col-side { padding: 0 44px 36px; border: 0; background: none; }
+        body.fmt-classic .col-side section, body.fmt-classic .col-side section + section { margin-top: 22px; }
+        body.fmt-classic section + section { margin-top: 22px; }
+        body.fmt-classic h2 {
+            display: block; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-variant: small-caps;
+            text-transform: none; letter-spacing: 0.06em; font-size: 1.15rem; color: var(--text);
+            border-bottom: 1px solid var(--text); padding-bottom: 2px; margin-bottom: 10px;
+        }
+        body.fmt-classic h2::after { display: none; }
+        body.fmt-classic .job { padding-left: 0; }
+        body.fmt-classic .job + .job { margin-top: 14px; }
+        body.fmt-classic .job::before, body.fmt-classic .job::after { display: none; }
+        body.fmt-classic .job-dates { text-transform: none; letter-spacing: 0; font-size: 0.92rem; }
+        body.fmt-classic .job-org { color: var(--text); font-style: italic; font-weight: 400; }
+        body.fmt-classic .job li::marker { color: var(--text); }
+        body.fmt-classic .feature { border: 0; background: none; padding: 0; margin-top: 6px; }
+        body.fmt-classic .feature-label { display: none; }
+        body.fmt-classic .feature-title { margin: 0 0 2px; font-size: 1rem; }
+        body.fmt-classic .feature-title::before { content: "Capstone: "; }
+        body.fmt-classic .stats { display: flex; gap: 0; margin: 0 0 3px; }
+        body.fmt-classic .stats div { border: 0; padding: 0; background: none; }
+        body.fmt-classic .stats div + div::before { content: ", "; }
+        body.fmt-classic .stats dt { display: none; }
+        body.fmt-classic .stats dd { display: inline; margin: 0; font: inherit; color: var(--muted); }
+        body.fmt-classic .side-block .big { display: inline; }
+        body.fmt-classic .side-block .sub { display: inline; color: var(--text); }
+        body.fmt-classic .side-block .sub::before { content: "\00b7  "; color: var(--muted); }
+        body.fmt-classic .tags, body.fmt-classic .list-plain { display: block; }
+        body.fmt-classic .tags li, body.fmt-classic .list-plain li {
+            display: inline; border: 0; padding: 0; background: none; font-size: inherit;
+        }
+        body.fmt-classic .tags li + li::before, body.fmt-classic .list-plain li + li::before { content: " \00b7  "; color: var(--muted); }
+
         @media screen and (max-width: 760px) {
             .body { grid-template-columns: 1fr; }
             .col-side { border-left: 0; border-top: 1px solid var(--line); }
@@ -373,6 +436,19 @@
             .tags li { font-size: 8.2pt; padding: 2px 7px; background: none; }
             .tags.accent li { border-color: var(--accent); background: none; }
             .list-plain li { padding: 3px 0; }
+
+            body.fmt-classic .sheet { font-size: 9.6pt; }
+            body.fmt-classic .hero { padding: 0 0 8px; border-bottom: 0; }
+            body.fmt-classic .col-main, body.fmt-classic .col-side { padding: 0; border: 0; }
+            body.fmt-classic h2 { font-size: 11pt; margin-bottom: 5px; }
+            body.fmt-classic section + section,
+            body.fmt-classic .col-side section,
+            body.fmt-classic .col-side section + section { margin-top: 10px; }
+            body.fmt-classic .sheet[data-version="path"] section + section,
+            body.fmt-classic .sheet[data-version="path"] .col-side section { margin-top: 7px; }
+            body.fmt-classic .job { padding-left: 0; }
+            body.fmt-classic .job + .job { margin-top: 7px; }
+            body.fmt-classic .tags li, body.fmt-classic .list-plain li { padding: 0; font-size: inherit; }
         }
     </style>
 </head>
@@ -416,16 +492,32 @@
 
     <main>
         <div class="resume-actions">
-            <a class="dl-link" href="resume/resume-mta-pm.pdf" download="Weston-Forster-Resume.pdf">Download PDF</a>
+            <label class="pick">Version
+                <select id="pick-version" aria-label="Resume version">
+                    <option value="pm">Project Manager</option>
+                    <option value="gc">General Contractor</option>
+                    <option value="super">Superintendent</option>
+                    <option value="path">Field / Project Engineer</option>
+                    <option value="res">High-End Residential PM</option>
+                    <option value="tech">Construction Tech &amp; AI</option>
+                </select>
+            </label>
+            <label class="pick">Format
+                <select id="pick-format" aria-label="Resume format">
+                    <option value="designed">Designed (two column)</option>
+                    <option value="classic">Classic (one column)</option>
+                </select>
+            </label>
             <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
         </div>
-        <article class="sheet">
+
+        <!-- ===================== VERSION: PROJECT MANAGER ===================== -->
+        <article class="sheet" data-version="pm">
             <header class="hero">
-                <h1 class="name">Weston Forster</h1>
-                <p class="role">Engineering Project Manager &middot; General Contractor</p>
+                <h1 class="name">Weston Forster, PMP</h1>
+                <p class="role">Construction Project Manager &middot; Licensed General Contractor</p>
                 <ul class="contact">
-                    <li><span class="lbl">Email</span><a href="mailto:name@example.com">name@example.com</a></li>
-                    <li><span class="lbl">Phone</span>(555) 555-5555</li>
+                    <li><span class="lbl">Email</span><a href="mailto:weston.forster@outlook.com">weston.forster@outlook.com</a></li>
                     <li><span class="lbl">Based</span>New York, NY</li>
                     <li><span class="lbl">Web</span><a href="https://heavencanthandle.github.io">heavencanthandle.github.io</a></li>
                 </ul>
@@ -436,13 +528,12 @@
                     <section>
                         <h2>Profile</h2>
                         <p class="summary">
-                            Materials science engineer (Cornell, 2017) and general contractor who plans and delivers
-                            construction projects from design through closeout. Runs crews, schedules, budgets and
-                            code compliance on residential renovations, including a $300K, 2,000 sq ft off-grid ICF
-                            cabin delivered from design to completion in two years. Brings four years of senior
-                            technical support engineering on fruit-harvesting robots, managing people, vendors and
-                            documentation. Primavera P6 and AutoCAD user, OSHA 30 certified. Seeking engineering
-                            project management roles in public infrastructure.
+                            Construction project manager and licensed general contractor with six years in construction, four of them
+                            leading projects from initiation through closeout. Managed 25+ renovation and new-construction projects,
+                            setting scope, schedule and cost baselines, engaging owners, subcontractors and inspectors, and controlling
+                            changes and risk to deliver on schedule, on budget and to code. B.S. Materials Science &amp; Engineering
+                            (Cornell, Class of 2017). PMP certified, with four years of senior technical support engineering managing
+                            staff, vendors and documentation.
                         </p>
                     </section>
 
@@ -452,28 +543,29 @@
                         <div class="job">
                             <div class="job-head">
                                 <h3 class="job-title">General Contractor / Project Manager</h3>
-                                <span class="job-dates">Jan 2025 &ndash; Present</span>
+                                <span class="job-dates">6 years</span>
                             </div>
-                            <p class="job-org">Windy Forest Builds <span>&middot; Owner &middot; New York, NY &amp; Jackson, WY</span></p>
+                            <p class="job-org">Windy Forest Builds, other general contracting and weatherization work</p>
                             <ul>
-                                <li>Founded and run a design/build firm delivering residential renovation projects with a four-person crew.</li>
-                                <li>Own scope, schedule, budget, procurement and subcontractor coordination on every job.</li>
-                                <li>Keep work compliant with building codes and inspections; run site safety under OSHA standards.</li>
+                                <li>Managed 25+ residential renovation and new-construction projects end to end as the accountable project manager, from initiation through closeout, running several concurrently and leading crews of up to four.</li>
+                                <li>Define scope and set schedule and cost baselines; manage procurement and subcontracts, and control changes through owner-approved change orders.</li>
+                                <li>Identify and mitigate project risks; manage quality and compliance through permits, inspections, building codes and OSHA site safety.</li>
+                                <li>Delivered weatherization projects under a publicly funded energy-efficiency program, meeting program quality requirements and EPA lead-safe standards.</li>
+                                <li>Use AI tools to streamline planning, scheduling and project documentation.</li>
                             </ul>
                             <div class="feature">
-                                <p class="feature-label">Featured project</p>
+                                <p class="feature-label">Capstone project</p>
                                 <h4 class="feature-title">Off-Grid ICF Cabin &middot; Wind River Range, WY</h4>
                                 <dl class="stats">
-                                    <div><dt>Budget</dt><dd>$300K</dd></div>
+                                    <div><dt>Budget</dt><dd>$500K</dd></div>
                                     <div><dt>Size</dt><dd>2,000 sq ft</dd></div>
-                                    <div><dt>Duration</dt><dd>2 yrs</dd></div>
+                                    <div><dt>Duration</dt><dd>2 years</dd></div>
                                 </dl>
                                 <ul>
-                                    <li>Managed the full lifecycle from concept design and drawings through construction and closeout.</li>
-                                    <li>Built a phased schedule covering foundation, ICF walls, framing, envelope and off-grid systems.</li>
-                                    <li>Secured permits and passed all required inspections.</li>
-                                    <li>Controlled the $300K budget and procurement; managed plumbing and concrete subcontractors alongside an in-house electrician on the crew.</li>
-                                    <li>Designed and integrated the off-grid systems into the build.</li>
+                                    <li>Managed the full project life cycle, from concept design and drawings through construction and closeout.</li>
+                                    <li>Developed a phased schedule baseline from a work breakdown covering foundation, ICF walls, framing, envelope and off-grid systems.</li>
+                                    <li>Controlled the $500K budget and procurement; managed plumbing and concrete subcontractors and an in-house electrician.</li>
+                                    <li>Secured permits, passed all required inspections and closed out the project.</li>
                                 </ul>
                             </div>
                         </div>
@@ -481,40 +573,15 @@
                         <div class="job">
                             <div class="job-head">
                                 <h3 class="job-title">Senior Technical Support Engineer</h3>
-                                <span class="job-dates">May 2021 &ndash; Jan 2025</span>
+                                <span class="job-dates">4 years</span>
                             </div>
                             <p class="job-org">Advanced Farm</p>
                             <ul>
                                 <li>Supported autonomous fruit-harvesting robots, diagnosing hardware, software and mechanical failures in the field and remotely.</li>
-                                <li>Managed support staff and coordinated vendors to keep parts, repairs and service on schedule.</li>
-                                <li>Wrote and maintained technical documentation, procedures and troubleshooting guides.</li>
-                                <li>Linked field teams with engineering to prioritize fixes; built Python and data tools to track issues.</li>
+                                <li>Managed support staff and vendors to keep parts, repairs and service on schedule.</li>
+                                <li>Served as the liaison between field teams and engineering, prioritizing fixes by impact and reporting status to stakeholders.</li>
+                                <li>Maintained technical documentation, procedures and lessons learned; built Python and data tools to track issues.</li>
                             </ul>
-                        </div>
-
-                        <div class="job">
-                            <div class="job-head">
-                                <h3 class="job-title">Weatherization Specialist</h3>
-                                <span class="job-dates">Jul 2018 &ndash; Jun 2019</span>
-                            </div>
-                            <p class="job-org">Utah Community Action</p>
-                            <ul>
-                                <li>Audited and upgraded homes for energy efficiency under a publicly funded program.</li>
-                                <li>Installed insulation, air sealing and envelope repairs to program and safety standards, including lead-safe practices.</li>
-                            </ul>
-                        </div>
-                        <div class="job job-brief">
-                            <div class="job-head">
-                                <h3 class="job-title">Climbing Arborist <span class="brief-org">&middot; The Singing Arborist</span></h3>
-                                <span class="job-dates">Jun 2019 &ndash; Apr 2021</span>
-                            </div>
-                        </div>
-
-                        <div class="job job-brief">
-                            <div class="job-head">
-                                <h3 class="job-title">Outdoor Educator <span class="brief-org">&middot; Cornell Outdoor Education</span></h3>
-                                <span class="job-dates">Aug 2014 &ndash; Jun 2018</span>
-                            </div>
                         </div>
                     </section>
                 </div>
@@ -523,14 +590,15 @@
                     <section class="side-block">
                         <h2>Education</h2>
                         <p class="big">B.S. Materials Science &amp; Engineering</p>
-                        <p class="sub">Cornell University &middot; 2017</p>
+                        <p class="sub">Cornell University &middot; Class of 2017</p>
                     </section>
 
                     <section>
-                        <h2>Certifications</h2>
+                        <h2>Licenses &amp; Certifications</h2>
                         <ul class="list-plain">
-                            <li>OSHA 30 Construction</li>
-                            <li>OSHA 10</li>
+                            <li>Project Management Professional (PMP), PMI, 2026</li>
+                            <li>General Contractor License, Utah</li>
+                            <li>OSHA 10 Construction</li>
                             <li>EPA Lead-Safe Certification</li>
                         </ul>
                     </section>
@@ -538,29 +606,697 @@
                     <section>
                         <h2>Core Skills</h2>
                         <ul class="tags accent">
-                            <li>Project Management</li>
+                            <li>Project Life Cycle Management</li>
+                            <li>Scope, Schedule &amp; Cost Baselines</li>
                             <li>CPM Scheduling</li>
-                            <li>Budgeting</li>
-                            <li>Code Compliance</li>
-                            <li>Site Safety</li>
-                            <li>Subcontractor Coordination</li>
-                            <li>Design / Build</li>
-                            <li>ICF Construction</li>
-                            <li>Root-Cause Troubleshooting</li>
+                            <li>Risk Management</li>
+                            <li>Change Control</li>
+                            <li>Stakeholder Engagement</li>
+                            <li>Procurement &amp; Subcontract Management</li>
+                            <li>Quality &amp; Code Compliance</li>
+                            <li>Site Safety (OSHA)</li>
+                            <li>Design-Build</li>
                         </ul>
                     </section>
 
                     <section>
                         <h2>Software</h2>
                         <ul class="tags">
+                            <li>Primavera P6</li>
+                            <li>AutoCAD</li>
+                            <li>Excel &amp; Microsoft Office</li>
+                            <li>Python</li>
+                            <li>AI Tools</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </article>
+
+        <!-- ===================== VERSION: GENERAL CONTRACTOR ===================== -->
+        <article class="sheet" data-version="gc" hidden>
+            <header class="hero">
+                <h1 class="name">Weston Forster, PMP</h1>
+                <p class="role">Licensed General Contractor &middot; Construction Project Manager</p>
+                <ul class="contact">
+                    <li><span class="lbl">Email</span><a href="mailto:weston.forster@outlook.com">weston.forster@outlook.com</a></li>
+                    <li><span class="lbl">Based</span>New York, NY</li>
+                    <li><span class="lbl">Web</span><a href="https://heavencanthandle.github.io">heavencanthandle.github.io</a></li>
+                </ul>
+            </header>
+
+            <div class="body">
+                <div class="col-main">
+                    <section>
+                        <h2>Profile</h2>
+                        <p class="summary">
+                            Licensed general contractor (Utah) with six years of construction experience, including four years
+                            of general contracting at varying levels of management, plus weatherization and climbing arborist work.
+                            Managed 25+ renovation and new-construction projects from initiation through closeout, leading crews and
+                            subcontractors to deliver on schedule, on budget and to code. Engineering degree (Cornell, Class of 2017)
+                            and PMP certification back disciplined planning, scheduling and risk control.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2>Experience</h2>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">General Contractor / Project Manager</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Windy Forest Builds and other general contracting work</p>
+                            <ul>
+                                <li>Managed 25+ residential renovation and new-construction projects as the accountable PM, initiation through closeout, often several at once.</li>
+                                <li>Lead crews of up to four and sequence subcontractors and trades on site.</li>
+                                <li>Set scope, schedule and cost baselines; manage procurement and control changes through owner-approved change orders.</li>
+                                <li>Manage risk, quality and compliance: permits, inspections, building codes and OSHA site safety.</li>
+                            </ul>
+                            <div class="feature">
+                                <p class="feature-label">Capstone project</p>
+                                <h4 class="feature-title">Off-Grid ICF Cabin &middot; Wind River Range, WY</h4>
+                                <dl class="stats">
+                                    <div><dt>Budget</dt><dd>$500K</dd></div>
+                                    <div><dt>Size</dt><dd>2,000 sq ft</dd></div>
+                                    <div><dt>Duration</dt><dd>2 years</dd></div>
+                                </dl>
+                                <ul>
+                                    <li>Managed the full life cycle as designer and builder, concept drawings through closeout: foundation, ICF walls, framing, envelope, off-grid systems.</li>
+                                    <li>Controlled the $500K budget; managed plumbing and concrete subcontractors and an in-house electrician; passed all required inspections.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Weatherization Technician</h3>
+                                <span class="job-dates">1 year</span>
+                            </div>
+                            <p class="job-org">Utah Community Action</p>
+                            <ul>
+                                <li>Weatherized homes under a publicly funded energy-efficiency program: energy audits, insulation, air sealing and envelope repairs.</li>
+                                <li>Met program quality requirements, building code and EPA lead-safe standards on every job.</li>
+                            </ul>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Climbing Arborist</h3>
+                                <span class="job-dates">2 years</span>
+                            </div>
+                            <p class="job-org">The Singing Arborist</p>
+                            <ul>
+                                <li>Climbed, pruned and removed trees using ropes, rigging and chainsaws, often near homes and structures.</li>
+                                <li>Planned each removal and kept the work site safe for the crew and the client's property.</li>
+                            </ul>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Senior Technical Support Engineer</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Advanced Farm</p>
+                            <ul>
+                                <li>Diagnosed and repaired hardware, software and mechanical failures on autonomous fruit-harvesting robots.</li>
+                                <li>Managed support staff and vendors to keep parts, repairs and service on schedule.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-side">
+                    <section class="side-block">
+                        <h2>Education</h2>
+                        <p class="big">B.S. Materials Science &amp; Engineering</p>
+                        <p class="sub">Cornell University &middot; Class of 2017</p>
+                    </section>
+
+                    <section>
+                        <h2>Licenses &amp; Certifications</h2>
+                        <ul class="list-plain">
+                            <li>General Contractor License, Utah</li>
+                            <li>Project Management Professional (PMP), PMI, 2026</li>
+                            <li>OSHA 10 Construction</li>
+                            <li>EPA Lead-Safe Certification</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Trade Skills</h2>
+                        <ul class="tags accent">
+                            <li>Renovation &amp; Remodeling</li>
+                            <li>New Construction</li>
+                            <li>ICF Construction</li>
+                            <li>Framing &amp; Carpentry</li>
+                            <li>Insulation &amp; Air Sealing</li>
+                            <li>Off-Grid Systems</li>
+                            <li>Rigging &amp; Tree Work</li>
+                            <li>Code Compliance &amp; Permits</li>
+                            <li>Site Safety</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Management</h2>
+                        <ul class="tags">
+                            <li>Initiation to Closeout</li>
+                            <li>CPM Scheduling</li>
+                            <li>Cost Control</li>
+                            <li>Risk &amp; Change Control</li>
+                            <li>Procurement &amp; Subcontracts</li>
+                            <li>Stakeholder Engagement</li>
+                            <li>Crew Leadership</li>
                             <li>AutoCAD</li>
                             <li>Primavera P6</li>
-                            <li>Excel</li>
-                            <li>Microsoft Office</li>
-                            <li>Python</li>
-                            <li>Wolfram</li>
-                            <li>Blender</li>
+                            <li>Excel &amp; Office</li>
                             <li>AI Tools</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </article>
+
+        <!-- ===================== VERSION: SUPERINTENDENT ===================== -->
+        <article class="sheet" data-version="super" hidden>
+            <header class="hero">
+                <h1 class="name">Weston Forster, PMP</h1>
+                <p class="role">Construction Superintendent &middot; Licensed General Contractor</p>
+                <ul class="contact">
+                    <li><span class="lbl">Email</span><a href="mailto:weston.forster@outlook.com">weston.forster@outlook.com</a></li>
+                    <li><span class="lbl">Based</span>New York, NY</li>
+                    <li><span class="lbl">Web</span><a href="https://heavencanthandle.github.io">heavencanthandle.github.io</a></li>
+                </ul>
+            </header>
+
+            <div class="body">
+                <div class="col-main">
+                    <section>
+                        <h2>Profile</h2>
+                        <p class="summary">
+                            Field-focused construction leader and licensed general contractor (Utah) with six years on jobsites,
+                            including four years running renovation and new-construction projects day to day. Ran 25+ projects
+                            valued up to $500K, supervising up to 20 workers and subcontractors on site with no lost-time injuries.
+                            Engineering degree (Cornell, Class of 2017) brings a strong grasp of drawings, materials and building systems.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2>Experience</h2>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">General Contractor / Site Lead</h3>
+                                <span class="job-dates">6 years</span>
+                            </div>
+                            <p class="job-org">Windy Forest Builds, other general contracting and weatherization work</p>
+                            <ul>
+                                <li>Run day-to-day site operations on 25+ residential renovation and new-construction projects, typically around $150K each, often several at once.</li>
+                                <li>Supervise up to 20 workers on site, directing crews and subcontractors in excavation, concrete flatwork and pumping, rough and finish carpentry, plumbing, electrical, drywall and tile.</li>
+                                <li>Plan work with two- to three-week lookahead schedules; sequence trades, deliveries and equipment to hold the schedule.</li>
+                                <li>Lead OSHA site safety with no lost-time injuries; rotate assignments by workload and physical strain to prevent fatigue and injury.</li>
+                                <li>Keep daily logs, walk inspections with building inspectors and close out punch lists, tracked in Procore and spreadsheets.</li>
+                                <li>Delivered weatherization work under a publicly funded energy-efficiency program to program quality and EPA lead-safe standards.</li>
+                                <li>Use AI tools to speed up schedules, daily reports and site documentation.</li>
+                            </ul>
+                            <div class="feature">
+                                <p class="feature-label">Capstone project</p>
+                                <h4 class="feature-title">Off-Grid ICF Cabin &middot; Wind River Range, WY</h4>
+                                <dl class="stats">
+                                    <div><dt>Budget</dt><dd>$500K</dd></div>
+                                    <div><dt>Size</dt><dd>2,000 sq ft</dd></div>
+                                    <div><dt>Duration</dt><dd>2 years</dd></div>
+                                </dl>
+                                <ul>
+                                    <li>Ran the remote site from excavation through closeout: concrete, ICF walls, framing, envelope and off-grid power and water.</li>
+                                    <li>Coordinated subcontractors and an in-house electrician; planned deliveries to a remote mountain site; passed all inspections.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Senior Technical Support Engineer</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Advanced Farm</p>
+                            <ul>
+                                <li>Led field troubleshooting of hardware, software and mechanical failures on autonomous fruit-harvesting robots.</li>
+                                <li>Managed support staff and vendors to keep parts, repairs and service on schedule.</li>
+                                <li>Served as the liaison between field teams and engineering, prioritizing fixes by impact and reporting status.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-side">
+                    <section class="side-block">
+                        <h2>Education</h2>
+                        <p class="big">B.S. Materials Science &amp; Engineering</p>
+                        <p class="sub">Cornell University &middot; Class of 2017</p>
+                    </section>
+
+                    <section>
+                        <h2>Licenses &amp; Certifications</h2>
+                        <ul class="list-plain">
+                            <li>General Contractor License, Utah</li>
+                            <li>Project Management Professional (PMP), PMI, 2026</li>
+                            <li>OSHA 10 Construction</li>
+                            <li>EPA Lead-Safe Certification</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Field Leadership</h2>
+                        <ul class="tags accent">
+                            <li>Site Supervision</li>
+                            <li>Subcontractor Coordination</li>
+                            <li>Lookahead Scheduling</li>
+                            <li>Site Safety (OSHA)</li>
+                            <li>Daily Logs</li>
+                            <li>Inspections &amp; Code Compliance</li>
+                            <li>Quality Control &amp; Punch Lists</li>
+                            <li>Crew Leadership</li>
+                            <li>Reading Drawings</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Trades &amp; Tools</h2>
+                        <ul class="tags">
+                            <li>Excavation &amp; Concrete</li>
+                            <li>ICF Construction</li>
+                            <li>Rough &amp; Finish Carpentry</li>
+                            <li>MEP Coordination</li>
+                            <li>Drywall &amp; Tile</li>
+                            <li>Off-Grid Systems</li>
+                            <li>Procore</li>
+                            <li>Primavera P6</li>
+                            <li>AutoCAD</li>
+                            <li>Excel &amp; Office</li>
+                            <li>AI Tools</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </article>
+        <!-- ===================== VERSION: CAREER PATH (field engineer / CM) ===================== -->
+        <article class="sheet" data-version="path" hidden>
+            <header class="hero">
+                <h1 class="name">Weston Forster, PMP</h1>
+                <p class="role">Field / Project Engineer &middot; Licensed General Contractor</p>
+                <ul class="contact">
+                    <li><span class="lbl">Email</span><a href="mailto:weston.forster@outlook.com">weston.forster@outlook.com</a></li>
+                    <li><span class="lbl">Based</span>New York, NY</li>
+                    <li><span class="lbl">Web</span><a href="https://heavencanthandle.github.io">heavencanthandle.github.io</a></li>
+                </ul>
+            </header>
+
+            <div class="body">
+                <div class="col-main">
+                    <section>
+                        <h2>Profile</h2>
+                        <p class="summary">
+                            Engineer who came up through the trades: from weatherization to carpentry and tile, then growing a
+                            general contracting business from one person to crews and subcontractors of up to 20, across 25+
+                            projects valued up to $500K. Pairs that field depth with a Cornell engineering degree (Class of 2017)
+                            and four years at a robotics startup. Seeking field engineer, project engineer or assistant superintendent roles on New York City public works; available March 2027.
+                        </p>
+                        <ol class="path" aria-label="Career path">
+                            <li><span>Trades</span>Weatherization, carpentry, tile</li>
+                            <li><span>Builder</span>Own GC business, sole worker</li>
+                            <li><span>Manager</span>Hiring crews, running 25+ projects</li>
+                            <li><span>Next</span>NYC public works</li>
+                        </ol>
+                    </section>
+
+                    <section>
+                        <h2>Experience</h2>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">General Contractor / Project Manager</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Windy Forest Builds and other general contracting work</p>
+                            <ul>
+                                <li>Started as the business's only tradesperson, personally doing rough and finish carpentry, tile and drywall; grew it by hiring trades and subcontractors to a peak of 20 people on site.</li>
+                                <li>Managed 25+ residential renovation and new-construction projects, typically around $150K, from estimate and drawings through closeout, often several at once.</li>
+                                <li>Coordinate excavation, concrete flatwork and pumping, plumbing, electrical, carpentry, drywall and tile subcontractors with two- to three-week lookahead schedules.</li>
+                                <li>Inspect and accept trade work against drawings and code; walk inspections with building officials; control scope, cost and changes.</li>
+                                <li>Keep daily logs and punch lists in Procore and spreadsheets, using AI tools to speed up estimates and schedules.</li>
+                                <li>Run OSHA site safety with no lost-time injuries, rotating assignments by workload and strain.</li>
+                            </ul>
+                            <div class="feature">
+                                <p class="feature-label">Capstone project</p>
+                                <h4 class="feature-title">Off-Grid ICF Cabin &middot; Wind River Range, WY</h4>
+                                <dl class="stats">
+                                    <div><dt>Budget</dt><dd>$500K</dd></div>
+                                    <div><dt>Size</dt><dd>2,000 sq ft</dd></div>
+                                    <div><dt>Duration</dt><dd>2 years</dd></div>
+                                </dl>
+                                <ul>
+                                    <li>Designed, permitted and built a remote off-grid home, from ICF foundation to off-grid power and water; managed budget, subs and logistics; passed all inspections.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Senior Technical Support Engineer</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Advanced Farm <span>&middot; agricultural robotics startup</span></p>
+                            <ul>
+                                <li>Led field troubleshooting of hardware, software and mechanical failures on autonomous fruit-harvesting robots.</li>
+                                <li>Built Python and data tools to track issues; managed support staff and vendors; linked field crews with engineering.</li>
+                            </ul>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Weatherization Technician</h3>
+                                <span class="job-dates">1 year</span>
+                            </div>
+                            <p class="job-org">Utah Community Action <span>&middot; publicly funded program</span></p>
+                            <ul>
+                                <li>First role in the trades: energy audits, insulation, air sealing and envelope repairs, meeting program inspections and EPA lead-safe standards.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-side">
+                    <section class="side-block">
+                        <h2>Education</h2>
+                        <p class="big">B.S. Materials Science &amp; Engineering</p>
+                        <p class="sub">Cornell University &middot; Class of 2017</p>
+                    </section>
+
+                    <section>
+                        <h2>Licenses &amp; Certifications</h2>
+                        <ul class="list-plain">
+                            <li>General Contractor License, Utah</li>
+                            <li>Project Management Professional (PMP), PMI, 2026</li>
+                            <li>OSHA 10 Construction</li>
+                            <li>EPA Lead-Safe Certification</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Field &amp; Engineering</h2>
+                        <ul class="tags accent">
+                            <li>Reading Drawings &amp; Specs</li>
+                            <li>QA/QC &amp; Trade Work Inspection</li>
+                            <li>Means &amp; Methods</li>
+                            <li>Subcontractor Coordination</li>
+                            <li>Lookahead &amp; CPM Scheduling</li>
+                            <li>Cost &amp; Change Control</li>
+                            <li>Inspections &amp; Code Compliance</li>
+                            <li>Daily Logs &amp; Field Reports</li>
+                            <li>Site Safety (OSHA)</li>
+                            <li>Materials &amp; Building Systems</li>
+                            <li>Estimating</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Trades &amp; Software</h2>
+                        <ul class="tags">
+                            <li>Rough &amp; Finish Carpentry</li>
+                            <li>Tile &amp; Drywall</li>
+                            <li>ICF &amp; Concrete</li>
+                            <li>Off-Grid Systems</li>
+                            <li>Procore</li>
+                            <li>Primavera P6</li>
+                            <li>AutoCAD</li>
+                            <li>Python</li>
+                            <li>Excel &amp; Office</li>
+                            <li>AI Tools</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </article>
+        <!-- ===================== VERSION: HIGH-END RESIDENTIAL PM ===================== -->
+        <article class="sheet" data-version="res" hidden>
+            <header class="hero">
+                <h1 class="name">Weston Forster, PMP</h1>
+                <p class="role">Residential Project Manager / Superintendent &middot; Licensed General Contractor</p>
+                <ul class="contact">
+                    <li><span class="lbl">Email</span><a href="mailto:weston.forster@outlook.com">weston.forster@outlook.com</a></li>
+                    <li><span class="lbl">Based</span>New York, NY</li>
+                    <li><span class="lbl">Web</span><a href="https://heavencanthandle.github.io">heavencanthandle.github.io</a></li>
+                </ul>
+            </header>
+
+            <div class="body">
+                <div class="col-main">
+                    <section>
+                        <h2>Profile</h2>
+                        <p class="summary">
+                            Residential builder and project manager who learned the work on the tools. Grew a general
+                            contracting business from a one-person carpentry and tile operation into crews and subcontractors
+                            of up to 20, delivering 25+ renovation and new-construction projects valued up to $500K. Known for
+                            finish quality, clear owner communication and tight budget and schedule control. Cornell engineering
+                            degree (Class of 2017). Seeking high-end residential project manager or superintendent roles in
+                            Manhattan and across New York City; available March 2027.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2>Experience</h2>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">General Contractor / Project Manager</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Windy Forest Builds and other general contracting work</p>
+                            <ul>
+                                <li>Managed 25+ residential renovation and new-construction projects, typically around $150K, from estimate and drawings through closeout, often several at once.</li>
+                                <li>Started as the business's only tradesperson in rough and finish carpentry, tile and drywall; grew it by hiring trades and subcontractors to a peak of 20 people on site.</li>
+                                <li>Serve as the owner's main contact: progress updates, budget tracking and owner-approved change orders.</li>
+                                <li>Procure materials and finishes; coordinate excavation, concrete, plumbing, electrical, carpentry, drywall and tile trades with two- to three-week lookahead schedules.</li>
+                                <li>Hold finish quality to a craftsman's standard: inspect trade work, run punch lists and pass building inspections; keep daily logs in Procore.</li>
+                                <li>Run OSHA site safety with no lost-time injuries; use AI tools to speed up estimates, schedules and documentation.</li>
+                            </ul>
+                            <div class="feature">
+                                <p class="feature-label">Capstone project</p>
+                                <h4 class="feature-title">Off-Grid ICF Cabin &middot; Wind River Range, WY</h4>
+                                <dl class="stats">
+                                    <div><dt>Budget</dt><dd>$500K</dd></div>
+                                    <div><dt>Size</dt><dd>2,000 sq ft</dd></div>
+                                    <div><dt>Duration</dt><dd>2 years</dd></div>
+                                </dl>
+                                <ul>
+                                    <li>Designed, permitted and built a custom off-grid home from concept drawings through closeout; managed the budget, subcontractors and remote-site logistics; passed all inspections.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Senior Technical Support Engineer</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Advanced Farm <span>&middot; agricultural robotics startup</span></p>
+                            <ul>
+                                <li>Managed support staff and vendors to keep parts, repairs and service on schedule for autonomous fruit-harvesting robots.</li>
+                                <li>Linked field crews with engineering and leadership; built Python and data tools to track issues and report status.</li>
+                            </ul>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Weatherization Technician</h3>
+                                <span class="job-dates">1 year</span>
+                            </div>
+                            <p class="job-org">Utah Community Action</p>
+                            <ul>
+                                <li>Insulation, air sealing and envelope repairs in occupied homes to program inspection and EPA lead-safe standards.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-side">
+                    <section class="side-block">
+                        <h2>Education</h2>
+                        <p class="big">B.S. Materials Science &amp; Engineering</p>
+                        <p class="sub">Cornell University &middot; Class of 2017</p>
+                    </section>
+
+                    <section>
+                        <h2>Licenses &amp; Certifications</h2>
+                        <ul class="list-plain">
+                            <li>General Contractor License, Utah</li>
+                            <li>Project Management Professional (PMP), PMI, 2026</li>
+                            <li>OSHA 10 Construction</li>
+                            <li>EPA Lead-Safe Certification</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Project Management</h2>
+                        <ul class="tags accent">
+                            <li>Owner Communication</li>
+                            <li>Budgets &amp; Cost Control</li>
+                            <li>Change Orders</li>
+                            <li>Estimating</li>
+                            <li>Procurement &amp; Finishes</li>
+                            <li>Scheduling</li>
+                            <li>Subcontractor Coordination</li>
+                            <li>Quality Control &amp; Punch Lists</li>
+                            <li>Permits &amp; Inspections</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Craft &amp; Software</h2>
+                        <ul class="tags">
+                            <li>Finish Carpentry</li>
+                            <li>Tile &amp; Drywall</li>
+                            <li>Renovation &amp; Remodeling</li>
+                            <li>Custom New Construction</li>
+                            <li>Procore</li>
+                            <li>Primavera P6</li>
+                            <li>AutoCAD</li>
+                            <li>Excel &amp; Office</li>
+                            <li>AI Tools</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </article>
+        <!-- ===================== VERSION: CONSTRUCTION TECHNOLOGY & AI ===================== -->
+        <article class="sheet" data-version="tech" hidden>
+            <header class="hero">
+                <h1 class="name">Weston Forster, PMP</h1>
+                <p class="role">Construction Technology &amp; AI &middot; Construction Manager &middot; Licensed General Contractor</p>
+                <ul class="contact">
+                    <li><span class="lbl">Email</span><a href="mailto:weston.forster@outlook.com">weston.forster@outlook.com</a></li>
+                    <li><span class="lbl">Based</span>New York, NY</li>
+                    <li><span class="lbl">Web</span><a href="https://heavencanthandle.github.io">heavencanthandle.github.io</a></li>
+                </ul>
+            </header>
+
+            <div class="body">
+                <div class="col-main">
+                    <section>
+                        <h2>Profile</h2>
+                        <p class="summary">
+                            Builder and technologist who knows construction from the tools up. Six years in the field, from the
+                            trades to running a general contracting business with crews and subcontractors of up to 20 across
+                            25+ projects, plus four years bridging field crews and engineering at a robotics startup. Builds custom AI tools
+                            and Claude integrations that streamline estimating, scheduling and documentation, and has led hands-on trainings for crews, field
+                            teams and groups. Cornell engineering degree. Seeking construction technology, AI strategy or
+                            operations roles with contractors in New York City; available March 2027.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2>Experience</h2>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">General Contractor / Project Manager</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Windy Forest Builds and other general contracting work</p>
+                            <ul>
+                                <li>Build custom AI tools and Claude integrations for estimates, schedules, scopes of work, field reports and owner updates, cutting admin time and putting more of each day on site.</li>
+                                <li>Managed 25+ renovation and new-construction projects, typically around $150K, across the full lifecycle from estimate and drawings through closeout, often several at once.</li>
+                                <li>Run daily logs, RFIs and punch lists in Procore and spreadsheets; track budgets, costs and change orders.</li>
+                                <li>Grew the business from sole tradesperson to crews and subcontractors of up to 20; coordinate excavation, concrete, electrical, plumbing, carpentry and finish trades.</li>
+                                <li>Train and onboard crew members and new hires on methods, tools and site safety; no lost-time injuries.</li>
+                            </ul>
+                            <div class="feature">
+                                <p class="feature-label">Capstone project</p>
+                                <h4 class="feature-title">Off-Grid ICF Cabin &middot; Wind River Range, WY</h4>
+                                <dl class="stats">
+                                    <div><dt>Budget</dt><dd>$500K</dd></div>
+                                    <div><dt>Size</dt><dd>2,000 sq ft</dd></div>
+                                    <div><dt>Duration</dt><dd>2 years</dd></div>
+                                </dl>
+                                <ul>
+                                    <li>Designed, permitted and built a remote off-grid home, from ICF foundation to off-grid power and water; managed budget, subs and logistics; passed all inspections.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Senior Technical Support Engineer</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Advanced Farm <span>&middot; agricultural robotics startup</span></p>
+                            <ul>
+                                <li>Served as the link between field crews, engineering and leadership for autonomous fruit-harvesting robots, turning field problems into clear fixes and priorities.</li>
+                                <li>Built Python and data tools to track issues, spot trends and report status to leadership.</li>
+                                <li>Wrote procedures and trained field teams on equipment operation and service; managed support staff and vendors.</li>
+                            </ul>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-head">
+                                <h3 class="job-title">Outdoor Education Instructor</h3>
+                                <span class="job-dates">4 years</span>
+                            </div>
+                            <p class="job-org">Cornell Outdoor Education</p>
+                            <ul>
+                                <li>Led and facilitated technical skills and safety trainings for groups, adapting instruction to each audience.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-side">
+                    <section class="side-block">
+                        <h2>Education</h2>
+                        <p class="big">B.S. Materials Science &amp; Engineering</p>
+                        <p class="sub">Cornell University &middot; Class of 2017</p>
+                    </section>
+
+                    <section>
+                        <h2>Licenses &amp; Certifications</h2>
+                        <ul class="list-plain">
+                            <li>General Contractor License, Utah</li>
+                            <li>Project Management Professional (PMP), PMI, 2026</li>
+                            <li>OSHA 10 Construction</li>
+                            <li>EPA Lead-Safe Certification</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Technology &amp; AI</h2>
+                        <ul class="tags accent">
+                            <li>Claude: Custom Tools &amp; Integrations</li>
+                            <li>AI Workflows for Construction</li>
+                            <li>Process Improvement</li>
+                            <li>Tool Evaluation &amp; Adoption</li>
+                            <li>End-User Training</li>
+                            <li>Procore</li>
+                            <li>Primavera P6</li>
+                            <li>AutoCAD</li>
+                            <li>Python &amp; Data Tools</li>
+                            <li>Perplexity</li>
+                            <li>Excel &amp; Office</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2>Construction Operations</h2>
+                        <ul class="tags">
+                            <li>Project Lifecycle</li>
+                            <li>Estimating</li>
+                            <li>Scheduling</li>
+                            <li>Cost &amp; Change Control</li>
+                            <li>RFIs &amp; Daily Logs</li>
+                            <li>Subcontractor Coordination</li>
+                            <li>Permits &amp; Inspections</li>
+                            <li>Site Safety (OSHA)</li>
                         </ul>
                     </section>
                 </aside>
@@ -568,6 +1304,33 @@
         </article>
         <p class="foot-note">Windy Forest Builds &middot; Craft and character</p>
     </main>
+    <script>
+        /* Resume version + format pickers. State lives in the URL (?v=gc&f=classic) so links can point at one version. */
+        (function () {
+            var vSel = document.getElementById("pick-version");
+            var fSel = document.getElementById("pick-format");
+            var sheets = document.querySelectorAll(".sheet[data-version]");
+            var params = new URLSearchParams(window.location.search);
+            function valid(sel, val) {
+                return Array.prototype.some.call(sel.options, function (o) { return o.value === val; });
+            }
+            if (valid(vSel, params.get("v"))) { vSel.value = params.get("v"); }
+            if (valid(fSel, params.get("f"))) { fSel.value = params.get("f"); }
+            function apply(push) {
+                sheets.forEach(function (s) { s.hidden = s.getAttribute("data-version") !== vSel.value; });
+                document.body.classList.toggle("fmt-classic", fSel.value === "classic");
+                if (push) {
+                    var q = new URLSearchParams(window.location.search);
+                    q.set("v", vSel.value);
+                    q.set("f", fSel.value);
+                    history.replaceState(null, "", window.location.pathname + "?" + q.toString());
+                }
+            }
+            vSel.addEventListener("change", function () { apply(true); });
+            fSel.addEventListener("change", function () { apply(true); });
+            apply(false);
+        })();
+    </script>
     <script>
         (function () {
             var header = document.querySelector(".site-header");
